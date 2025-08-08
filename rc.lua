@@ -16,6 +16,9 @@ local menubar = require("menubar")
 -- when client with a matching name is opened:
 require("awful.hotkeys_popup.keys")
 
+-- Run startup applications
+require("startup")
+
 if awesome.startup_errors then
 	naughty.notify({
 		preset = naughty.config.presets.critical,
@@ -43,7 +46,6 @@ end
 
 -- Theme
 beautiful.init(gears.filesystem.get_themes_dir() .. "default/theme.lua")
-beautiful.wallpaper = gfs.get_xdg_config_home() .. "awesome/glider.png"
 beautiful.font = "JetBrains Mono Nerd Font 11"
 beautiful.menubar_bg_normal = "#111111"
 beautiful.menubar_fg_normal = "#a9b1d6"
@@ -404,8 +406,9 @@ client.connect_signal("unfocus", function(c)
 	c.border_color = beautiful.border_normal
 end)
 
-awful.spawn("nm-applet")
-awful.spawn("flameshot")
-awful.spawn("picom --backend glx --vsync -b")
-awful.spawn("feh --bg-center /home/mx/Downloads/cyberpunk-city-dpqrj66joh42kt7d.jpg")
-awful.spawn("systemctl --user start ssh-agent.service")
+-- awful.util.spawn_with_shell("pgrep -u" .. os.getenv("USER") .. "-x " .. cmd .. " > /dev/null || (" .. cmd .. ")")
+-- awful.spawn("nm-applet")
+-- awful.spawn("flameshot")
+-- awful.spawn("picom --backend glx --vsync -b")
+-- awful.spawn("feh --bg-center /home/mx/Downloads/cyberpunk-city-dpqrj66joh42kt7d.jpg")
+-- awful.spawn("systemctl --user start ssh-agent.service")
